@@ -1,0 +1,22 @@
+Hengband has no licence file of its own. Like the Angband and Zangband
+code it grows from, its sources carry the Moria/Angband notice below,
+which this package follows: free to copy and share, never for profit.
+
+    Copyright (c) 1997 Ben Harrison, James E. Wilson, Robert A. Koeneke
+
+    This software may be copied and distributed for educational, research,
+    and not for profit purposes provided that this copyright and statement
+    are included in all such copies.  Other copyrights may also apply.
+
+Hengband's own licence page (lib/help/jlicense.txt, in Japanese) adds
+three conditions for anyone who passes on a changed copy, which this
+package meets:
+
+  1. every copyright notice is kept as it is;
+  2. the fact of the changes and what they are is stated clearly
+     (PATCHES.md);
+  3. the copy cannot send scores to Hengband's score server (this build
+     has no networking at all).
+
+The libraries built into the program keep their own licences, listed in
+THIRD-PARTY-NOTICES.txt.

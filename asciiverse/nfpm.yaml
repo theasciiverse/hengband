@@ -1,0 +1,53 @@
+# System packages (.deb, .rpm, .apk, Arch) for Hengband's terminal
+# edition, built by nfpm from the same static Linux build as the av
+# archive. The release workflow sets VERSION (upstream's number),
+# PRERELEASE (its "beta"), RELEASE (our packaging release) and ARCH
+# (amd64 or arm64).
+#
+# The program lives in /usr/lib/hengband beside the lib folder it reads
+# its data from; /usr/bin/hengband links to it, and the program follows
+# that link to find lib. Player files go to $XDG_STATE_HOME/hengband.
+#
+# No .desktop file on purpose: av is the one place titles are started from,
+# so Asciiverse packages never add menu entries (asciiverse/CLAUDE.md).
+name: hengband
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+version_schema: none
+prerelease: ${PRERELEASE}
+release: ${RELEASE}
+section: games
+priority: optional
+maintainer: Asciiverse <packages@asciiverse.sh>
+vendor: Asciiverse
+homepage: https://github.com/theasciiverse/hengband
+license: LicenseRef-Free-Noncommercial
+description: |
+  The great Zangband descendant: a roguelike of a hundred dungeon levels,
+  a wilderness, towns and quests, dozens of races and classes and a
+  thousand monsters, down to the Serpent of Chaos. This is the English
+  terminal edition of Hengband by the Hengband development team,
+  packaged by Asciiverse.
+contents:
+  - src: stage/hengband
+    dst: /usr/lib/hengband/hengband
+    file_info: { mode: 0755 }
+  - src: stage/lib
+    dst: /usr/lib/hengband/lib
+    type: tree
+  - src: /usr/lib/hengband/hengband
+    dst: /usr/bin/hengband
+    type: symlink
+  - src: asciiverse/COPYING
+    dst: /usr/share/doc/hengband/copyright
+    file_info: { mode: 0644 }
+  - src: THIRD-PARTY-NOTICES.txt
+    dst: /usr/share/doc/hengband/THIRD-PARTY-NOTICES.txt
+    file_info: { mode: 0644 }
+  - src: asciiverse/README.md
+    dst: /usr/share/doc/hengband/README.md
+    file_info: { mode: 0644 }
+  - src: PATCHES.md
+    dst: /usr/share/doc/hengband/PATCHES.md
+    file_info: { mode: 0644 }
