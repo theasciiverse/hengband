@@ -47,10 +47,12 @@ const player_personality personality_info[MAX_PERSONALITIES] = {
         -5, -5, -3, -1, -4, -2, -8, -8,
         -1, 1, 0 },
 
-    { { "セクシーギャル", "Sexy" },
+    // Not offered (Asciiverse): its sex limit matches no player sex, so
+    // birth never lists or rolls it. The slot stays for the indexes.
+    { { "セクシーギャル", "Unused" },
         { 1, 1, 1, 1, 1, 3 },
         10, 5, 3, 0, 4, 2, 10, 10,
-        0, 1, 1 },
+        0, 1, 3 },
 
     { { "ラッキーマン", "Lucky" },
         { -2, -2, -2, -2, -2, 2 },

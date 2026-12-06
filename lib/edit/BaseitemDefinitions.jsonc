@@ -19993,7 +19993,7 @@
       "id": 614,
       "name": {
         "ja": "危ない水着",
-        "en": "Sexy Swimsuit",
+        "en": "Strange Garment",
       },
       "symbol": {
         "character": "(",
@@ -20012,16 +20012,6 @@
       "hit_bonus": 0,
       "damage_bonus": 0,
       "ac_bonus": 0,
-      "allocations": [
-        {
-          "depth": 30,
-          "rarity": 20,
-        },
-        {
-          "depth": 50,
-          "rarity": 8,
-        },
-      ],
       "flags": ["IGNORE_ACID", "IGNORE_ELEC", "IGNORE_FIRE", "IGNORE_COLD", "AGGRAVATE"],
     },
     {
