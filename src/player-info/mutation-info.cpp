@@ -110,7 +110,7 @@ void set_mutation_info(PlayerType *player_ptr, self_info_type *self_ptr)
     }
 
     if (player_ptr->muta.has(PlayerMutationType::STERILITY)) {
-        self_ptr->info_list.emplace_back(_("あなたは集団的生殖不能を起こすことができる。", "You can cause mass impotence."));
+        self_ptr->info_list.emplace_back(_("あなたは集団的生殖不能を起こすことができる。", "You can stop the monsters around you from breeding."));
     }
 
     if (player_ptr->muta.has(PlayerMutationType::HIT_AND_AWAY)) {

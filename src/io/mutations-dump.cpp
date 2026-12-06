@@ -117,7 +117,7 @@ void dump_mutations(PlayerType *player_ptr, FILE *out_file)
         }
 
         if (player_ptr->muta.has(PlayerMutationType::STERILITY)) {
-            fmt::println(out_file, _(" あなたは集団的生殖不能を起こすことができる。", " You can cause mass impotence."));
+            fmt::println(out_file, _(" あなたは集団的生殖不能を起こすことができる。", " You can stop the monsters around you from breeding."));
         }
 
         if (player_ptr->muta.has(PlayerMutationType::HIT_AND_AWAY)) {
