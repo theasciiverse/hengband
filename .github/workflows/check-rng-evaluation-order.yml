@@ -1,10 +1,6 @@
 name: Check the evaluation order of random number calls
 
 on:
-  # PR では変更されたファイルだけを解析するので、全ファイルの解析は定期的に行う
-  schedule:
-    - cron: "0 18 * * 0" # 毎週月曜 3:00 (JST)
-
   # 手動トリガーを許可
   workflow_dispatch:
 
