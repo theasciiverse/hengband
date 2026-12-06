@@ -15529,7 +15529,7 @@
       },
       "flavor": {
         "ja": "下級の女性型悪魔で、概ね人間型をしているが、手の代わりに蟹のようなハサミがある。かなりきわどいボロ皮のビキニを着ていて、素早く動き、致命的な呪文を唱えてくる。",
-        "en": "It is minor female demon, vaguely human-like, but with crab-like pincers instead of hands. She wears a rather indecent skimpy leather bikini, moves quickly and casts deadly spells!",
+        "en": "It is a minor female demon, vaguely human-like, but with crab-like pincers instead of hands. She moves quickly and casts deadly spells!",
       },
     },
     //#J0#
@@ -33080,7 +33080,7 @@
       },
       "flavor": {
         "ja": "玉座に一人の女が座っていた。その髪はところどころに銀色のまじった緑色だった。その目は翡翠の月のようにまん丸く、その眉はオリーブ色のかもめの翼のように高く弧を描いていた。口は小さく、顎も小さく、頬は高く広く、丸かった。白金の飾り環がその眉を横切り、水晶のネックレスがその首に垂れ、その先のサファイヤが、露出した美しい乳房の間できらめいていた。乳首も緑色をしていた。青い鱗の半ズボンに、銀色のベルト。右手にピンク色の珊瑚の王笏。それぞれの指に、それぞれ色合いの異なる青い石のはまった指輪。彼女は口をきく時、笑顔を見せなかった。（ロジャー・ゼラズニイ、岡部宏之訳「アンバーの九王子」早川書房、p.131）",
-        "en": "The Queen of the Sea where the Pattern is reflected is a cunning diplomat and a dangerous foe. \"A woman sat upon the throne...  and her hair was green, though streaked with silver, and her eyes were round of moons of jade and her brows rose like the wings of olive gulls. Her mouth was small, her chin was small; her cheeks were high and wide and rounded. A circlet of white gold crossed her brow and there was a crystal necklace about her neck. At its tip there flashed a sapphire between her sweet bare breasts, whose nipples were also bare green. She wore scaled trunks of blue and a silver belt, and she held a scepter of pink coral in her hand and had a ring upon every finger, and each ring had a stone of a different blue within it. She did not smile...\"",
+        "en": "The Queen of the Sea where the Pattern is reflected is a cunning diplomat and a dangerous foe.",
       },
     },
     //#J0#
@@ -34731,7 +34731,7 @@
       "id": 642,
       "name": {
         "ja": "ブランドの情婦『ジャスラ』",
-        "en": "Jasra, Brand's Mistress",
+        "en": "Jasra, Queen of Kashfa",
       },
       "symbol": {
         "character": "n",
@@ -34793,7 +34793,7 @@
       },
       "flavor": {
         "ja": "アンバーの王子ブランドの一時の情婦。彼女の顔は千隻もの船を沈めるほどだが、ブランドは面食いではない。",
-        "en": "Brand's one-time mistress.  Her face could sink a thousand ships, but Brand is not too selective.",
+        "en": "A sorceress who ruled Kashfa and was once Brand's ally.  Her gaze is as dangerous as her spells.",
       },
     },
     //#J0#
@@ -35401,7 +35401,7 @@
       },
       "flavor": {
         "ja": "混沌の宮廷から来たデーモンだ。「身長は６フィートは優にあり、額から鹿のような大きな枝角が生えていた。裸で、肌の色は一様な灰色。性の区別はないらしい。灰色の鞣し革のような翼が、うしろの方にずっと伸びていて、その先端は夜の闇に吸いこまれている。右手には黒い金属の重い、短い剣を持っている。その剣の刃に沿って、ずーっとルーン文字が刻まれている。」（ロジャー・ゼラズニイ、岡部宏之訳「アヴァロンの銃」早川書房、p.66）",
-        "en": "A demon from the Courts of Chaos.  According to Corwin, 'it was well over six feet in height, with great branches of antlers growing out of its forehead.  Nude, its flesh was a uniform ash-gray in color.  It appeared to be sexless, and it had gray, leathery wings extending far out behind it'.",
+        "en": "A demon from the Courts of Chaos.  According to Corwin, 'it was well over six feet in height, with great branches of antlers growing out of its forehead.  Its flesh was a uniform ash-gray in color, and it had gray, leathery wings extending far out behind it'.",
       },
     },
     //#JZ#
@@ -39429,7 +39429,7 @@
       },
       "flavor": {
         "ja": "ドロドロにただれた身体を持った黒い巨人。てらてらと輝く頭部の表面を、二つの目が別々に滑るように動きまわる。大きなマントをまとっており、その中には無数の夜のゴーントがいる。夜のゴーント達はイブ＝スティトゥルの乳房に吸い付いたり、取り付いたりしている。この怪物はドリームランドの「クレドの密林」の開けた場所でゆっくりと回転しながら、すべての空間とすべての時間を見通している。（ラムレイ「オーク・ディーンの恐怖」）",
-        "en": "\"There, about the pulsating body of the Ancient One, hugely winged reptilian creatures without faces cluttered and clutched at a multitude of blackly writhing, pendulous breasts! (Its eyes) moved quickly, independently -- sliding with vile viscosity over the whole rotten surface of Yib-Tstll's pulpy, glistening head!\"",
+        "en": "A black giant with a rotting, glistening body, whose two eyes slide independently over the surface of its head. Its great cloak swarms with night-gaunts. It turns slowly in a clearing in the jungle of Kled, watching all of space and all of time.",
       },
     },
     //#JZ#
@@ -42358,7 +42358,7 @@
       },
       "flavor": {
         "ja": "禁断の秘密を護るこの悪魔は、余分な腕をもった無毛のミノタウロスのようで、入墨と鼻輪で身を飾っている。この悪魔は堕落と快楽の神<スラーネッシュ>の邪悪な魔法の産物だ。（TRPG ウォーハンマー）",
-        "en": "This demonic keeper of forbidden secrets looks like a hairless minotaur with extra arms, decorated with tattoos and nose rings.  It is the embodiment of Slaanesh's perverted magic.",
+        "en": "This demonic keeper of forbidden secrets looks like a hairless minotaur with extra arms, decorated with tattoos and nose rings.  It is the embodiment of Slaanesh's dark magic.",
       },
     },
     //#JZ#
@@ -74934,7 +74934,7 @@
       },
       "flavor": {
         "ja": "彼は王を暗殺した。その後王の愛人を略奪しようとしたが失敗した。冥府から彼女を呼び戻すこともままならず、その瞳は恨みに燃えている。",
-        "en": "He assassinated his king.  After that, he tried to plunder the mistress but failed.  He could not even bring her back from the Netherworld, and its eyes are burning with resentment.",
+        "en": "He assassinated his king.  After that, he tried to carry off the king's beloved but failed.  He could not even bring her back from the Netherworld, and its eyes are burning with resentment.",
       },
     },
     {
@@ -77258,7 +77258,7 @@
       "id": 1259,
       "name": {
         "ja": "無敵の恐れ知らずの官能的なる不可思議なる魅惑の頑健なる勤勉なる圧倒的なる華麗なる情熱の恐るべき美しき強力なる灰色の王子『強靭なるゾート』",
-        "en": "TOUGH ZOTE, the INVINCIBLE FEARLESS SENSUAL MYSTERIOUS ENCHANTING VIGOROUS DILIGENT OVERWHELMING GORGEOUS PASSIONATE TERRIFYING BEAUTIFUL POWERFUL GREY PRINCE",
+        "en": "TOUGH ZOTE, the INVINCIBLE FEARLESS MYSTERIOUS ENCHANTING VIGOROUS DILIGENT OVERWHELMING GORGEOUS PASSIONATE TERRIFYING BEAUTIFUL POWERFUL GREY PRINCE",
       },
       "symbol": {
         "character": "I",
