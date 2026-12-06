@@ -36,6 +36,10 @@
 #include <fmt/format.h>
 #include <string>
 #include <string_view>
+#include <system_error>
+#if defined(__APPLE__)
+#include <mach-o/dyld.h>
+#endif
 
 /*
  * Available graphic modes
@@ -104,11 +108,42 @@ static void create_user_dir(void)
 
 #endif /* PRIVATE_USER_PATH */
 
+/*
+ * The lib folder beside the running program, when there is one, so the
+ * game finds its data wherever it is unpacked and through a symbolic link
+ * to the program (av's in ~/.local/bin, a package's in /usr/bin).
+ */
+static std::string lib_beside_program()
+{
+    std::error_code ec;
+    std::filesystem::path exe;
+#if defined(__APPLE__)
+    char buf[4096];
+    uint32_t size = sizeof(buf);
+    if (_NSGetExecutablePath(buf, &size) == 0) {
+        exe = std::filesystem::canonical(buf, ec);
+    }
+#else
+    exe = std::filesystem::read_symlink("/proc/self/exe", ec);
+#endif
+    if (ec || exe.empty()) {
+        return "";
+    }
+
+    const auto lib = exe.parent_path() / "lib";
+    if (!std::filesystem::is_directory(lib, ec)) {
+        return "";
+    }
+
+    return lib.string();
+}
+
 static void init_stuff()
 {
     char libpath[1024]{};
     const auto tail = getenv("ANGBAND_PATH");
-    strncpy(libpath, tail ? tail : DEFAULT_LIB_PATH, 511);
+    const auto beside = lib_beside_program();
+    strncpy(libpath, tail ? tail : (beside.empty() ? DEFAULT_LIB_PATH : beside.data()), 511);
     if (!suffix(libpath, PATH_SEP)) {
         strcat(libpath, PATH_SEP);
     }
