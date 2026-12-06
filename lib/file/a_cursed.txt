@@ -1,5 +1,4 @@
 N:*:Default
-'Chastity Belt'
 'Leech'
 'Camlost'
 'Wooden Box'
@@ -48,7 +47,6 @@ of Hatred
 of Sadness
 of Weakness
 of Humiliation
-of Teleporno
 of Gorlim
 of Insecurity
 of Mooning
