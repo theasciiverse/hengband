@@ -1,0 +1,49 @@
+schema_version = 1
+id = "hengband"
+kind = "game"
+title = "Hengband"
+description = "The great Zangband descendant: nearly forty races and almost thirty classes, pets you can ride, a wide wilderness of towns and twenty dungeons, and a hundred levels down to the Serpent of Chaos."
+year = 2000
+license = "LicenseRef-Free-Noncommercial"
+repo = "theasciiverse/hengband"
+provenance = "Mr.Hoge and many others made Hengband in Japan in 2000 from the Japanese Zangband, Topi Ylinen's Angband set in Roger Zelazny's Amber; the Hengband development team carries it on today, and the Composband family grew from it."
+changes = "PATCHES.md"
+topics = ["roguelike", "angband", "zangband", "dungeon", "fantasy", "turn-based"]
+genre = "roguelike"
+
+[developer]
+name = "Asciiverse"
+url = "https://asciiverse.sh"
+
+# the English terminal (curses) edition of 3.0.2.7-Beta
+[upstream]
+name = "Hengband development team"
+url = "https://hengband.github.io/"
+git = "https://github.com/hengband/hengband"
+
+# the program finds its lib folder beside it; saves, scores, settings and
+# dumps in $XDG_STATE_HOME/hengband
+[exec]
+game = "hengband"
+
+# main-gcu.cpp quits with "Hengband needs an 80x24 'curses' screen";
+# bigger terminals show more of the map
+[min_terminal]
+cols = 80
+rows = 24
+
+[requires]
+utf8 = false
+color = "basic"
+mouse = false
+
+# 100x30, asciiverse/record-preview.py, trimmed: a Human Warrior's
+# character sheet, Outpost, travel to the Yeek cave and down, and fights
+# with an insect swarm, a small kobold, a frail yeek, a fruit bat, a
+# floating eye and a newt; the still is mid-fight with a kobold
+[media]
+cast = "asciiverse/hengband.cast"
+thumbnail_at = 30.0
+
+[release]
+source = "github"
