@@ -114,7 +114,6 @@ const concptr silly_attacks[MAX_SILLY_ATTACK] = {
     "misses",
     "shrinks",
 
-    "emasculates",
     "evaporates",
     "solidifies",
     "digitizes",
@@ -128,7 +127,6 @@ const concptr silly_attacks[MAX_SILLY_ATTACK] = {
 
     "falsifies",
     "disbelieves",
-    "molests",
     "pusupusu",
 };
 #endif
