@@ -64,6 +64,12 @@ Japanese texts are not changed (the English build does not show them).
   `rumors.txt`; the paragraph about Grandpa in `books/book-003_en.txt`.
 - **The temple keeper** Mistress the Chastity
   (`src/store/store-owners.cpp`) is Prudence the Modest.
+- **The Sterility mutation** (`src/action/mutation-execution.cpp`,
+  `src/player-info/mutation-info.cpp`, `src/io/mutations-dump.cpp`)
+  stops "the monsters around you from breeding"; "mass impotence" and
+  "the strain of forcing abstinence" are gone.
+- **Hallucination verbs** (`src/combat/hallucination-attacks-table.*`):
+  "emasculates" and "molests" are cut from the English list.
 
 ## Packaging (new files)
 
