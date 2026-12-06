@@ -35,8 +35,10 @@
 #include "term/term-color-types.h"
 #include "util/angband-files.h"
 #include "world/world.h"
+#include <cstdlib>
 #include <fmt/format.h>
 #include <string_view>
+#include <system_error>
 #include <time.h>
 
 /*!
@@ -62,6 +64,32 @@ void init_file_paths(const std::filesystem::path &libpath)
     ANGBAND_DIR_USER = std::filesystem::path(libpath).append("user");
 #endif
     ANGBAND_DIR_XTRA = std::filesystem::path(libpath).append("xtra");
+
+#ifndef _WIN32
+    // The lib folder is only read. Everything the game writes (saves,
+    // scores, bones, the counts file, dumps, settings and logs) goes to
+    // the player's state folder, $XDG_STATE_HOME/hengband, else
+    // ~/.local/state/hengband. -d<what>=<path> still overrides each one.
+    std::filesystem::path state;
+    if (const auto *xdg = std::getenv("XDG_STATE_HOME"); xdg && *xdg == '/') {
+        state = xdg;
+    } else if (const auto *home = std::getenv("HOME"); home && *home) {
+        state = std::filesystem::path(home).append(".local").append("state");
+    } else {
+        return;
+    }
+
+    state.append("hengband");
+    ANGBAND_DIR_APEX = std::filesystem::path(state).append("apex");
+    ANGBAND_DIR_BONE = std::filesystem::path(state).append("bone");
+    ANGBAND_DIR_DATA = std::filesystem::path(state).append("data");
+    ANGBAND_DIR_SAVE = std::filesystem::path(state).append("save");
+    ANGBAND_DIR_USER = std::filesystem::path(state).append("user");
+    for (const auto &dir : { ANGBAND_DIR_APEX, ANGBAND_DIR_BONE, ANGBAND_DIR_DATA, ANGBAND_DIR_SAVE, ANGBAND_DIR_USER }) {
+        std::error_code ec;
+        std::filesystem::create_directories(dir, ec);
+    }
+#endif
 }
 
 /*!

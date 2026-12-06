@@ -39,7 +39,7 @@ constexpr auto MAINTAINER = "echizen@users.sourceforge.jp";
 #else
   #define PATH_SEP "/"
   #define SET_UID
-  #define PRIVATE_USER_PATH "~/.angband"
+  /* No ~/.angband: player files go to $XDG_STATE_HOME/hengband (init_file_paths) */
   #define SAVEFILE_USE_UID
   
   #if !defined(HAVE_CONFIG_H)
