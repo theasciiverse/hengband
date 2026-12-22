@@ -102,8 +102,19 @@ Japanese texts are not changed (the English build does not show them).
 
 ## Not built
 
-- Windows: Hengband's Windows edition is its own window frontend
-  (`main-win.cpp`, Visual Studio); the curses frontend needs a POSIX
-  system (signals, user ids, `main.cpp`).
+- Windows (tried 2026-12-22, not built): Hengband's own Windows edition
+  is a window frontend (`main-win.cpp`, Visual Studio), not a terminal
+  one. The curses frontend was tried in MSYS2 over five CI rounds on
+  `windows-2025` (UCRT64 gcc) and `windows-11-arm` (CLANGARM64 clang),
+  with Hengband's own autotools build and MSYS2's ncurses: `configure`
+  found the curses frontend (`USE_GCU`), and with `_WIN32` the Unix-only
+  parts (user ids, `SET_UID`) are left out as intended. The build then
+  stopped in the bundled fmt library: its compile-time format checks
+  (`consteval`) rejected the format strings of
+  `view/display-lore-magics.cpp` on both compilers, and with clang
+  `fmt/format.h` also missed `malloc`/`free`. Saves would have gone to
+  `%APPDATA%\hengband` (a small change to the state-folder code, not
+  committed since the build did not finish). Getting further means
+  working through fmt and those strings on MinGW, a port of its own.
 - X11, the Japanese edition, sound, music and tiles (`lib/xtra` is an
   empty submodule here).
