@@ -158,7 +158,7 @@ jobs:
           ./bootstrap > boot.log 2>&1 || { tail -20 boot.log; exit 1; }
           ./configure --disable-japanese --disable-net --disable-worldscore --without-x \
             --disable-pch --disable-assert CC=${{ matrix.cc }} CXX=${{ matrix.cxx }} \
-            CPPFLAGS="-DASCIIVERSE_WINCURSES -DNCURSES_STATIC -I$MINGW_PREFIX/include/ncursesw" CXXFLAGS=-O2 LDFLAGS=-static > conf.log 2>&1 \
+            CPPFLAGS="-DASCIIVERSE_WINCURSES -DNCURSES_STATIC -I$MINGW_PREFIX/include/ncursesw" CXXFLAGS=-O2 LDFLAGS=-static LIBS="-lws2_32 -lwinmm" > conf.log 2>&1 \
             || { tail -40 conf.log; exit 1; }
           grep -q '#define USE_GCU 1' src/autoconf.h || { echo "curses frontend not found" >&2; exit 1; }
           grep -q '#define JP 1' src/autoconf.h && { echo "Japanese build selected" >&2; exit 1; }

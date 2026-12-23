@@ -13,7 +13,7 @@
 #include <cstdio>
 #include <fmt/format.h>
 
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(ASCIIVERSE_WINCURSES) // Asciiverse: the terminal build is a console program already
 #include "main-win/main-win-utils.h"
 #endif
 
@@ -25,7 +25,7 @@
  */
 void prepare_bot_report()
 {
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(ASCIIVERSE_WINCURSES) // Asciiverse: the terminal build is a console program already
     attach_console();
 #endif
 }

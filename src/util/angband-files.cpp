@@ -24,6 +24,11 @@
 namespace {
 std::filesystem::path path_from_sjis(std::string_view src)
 {
+#ifdef ASCIIVERSE_WINCURSES
+    // Asciiverse: the terminal build's strings are in the system's code page,
+    // as getenv() and std::filesystem give them, not Shift-JIS (code page 932)
+    return std::filesystem::path(std::string(src));
+#endif
     to_wchar wide(src);
     const auto *wstr = wide.wc_str();
     if (wstr == nullptr) {
