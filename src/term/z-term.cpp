@@ -2307,7 +2307,7 @@ void term_putstr_v(int x, int y_initial, size_t n, uint8_t color, std::string_vi
 }
 #endif
 
-#ifndef _WIN32
+#if !defined(_WIN32) || defined(ASCIIVERSE_WINCURSES) // Asciiverse: also the Windows terminal build
 errr term_nuke(term_type *t)
 {
     if (t->active_flag) {

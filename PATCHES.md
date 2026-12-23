@@ -100,21 +100,58 @@ Japanese texts are not changed (the English build does not show them).
   runs here on a timer.
 - `CLAUDE.md`: our notes, then upstream's (`@AGENTS.md`).
 
+## Windows (from v3.0.2.7-Beta-av.3)
+
+Windows x86-64 and ARM64 build the same curses frontend as Linux and
+macOS (`main-gcu.cpp`), in MSYS2 on GitHub's Windows runners (UCRT64 gcc,
+CLANGARM64 clang) with Hengband's own autotools build, against MSYS2's
+ncurses, whose console driver draws in the Windows console. Linked
+statically (`-static`, `NCURSES_STATIC`): the program imports only
+Windows' own DLLs. Archives are `hengband-<target>.zip` with
+`hengband.exe` beside the `lib` folder. The workflow starts each one
+with `--output-spoilers`, which loads all the data.
+
+Upstream's Windows edition is its window frontend (`main-win.cpp`,
+Visual Studio), and `#ifndef _WIN32` in its code means "not that
+edition". The terminal build on Windows defines `ASCIIVERSE_WINCURSES`,
+and these places read `#if !defined(_WIN32) ||
+defined(ASCIIVERSE_WINCURSES)` instead, as the Unix terminal build has
+them:
+
+- `term/z-term.h`, `term/z-term.cpp`: `term_nuke()`.
+- `io/record-play-movie.h`, `io/record-play-movie.cpp`: browsing a
+  recorded movie by name, and the wall and floor characters of movies
+  recorded on the window edition.
+- `view/display-scores.h`, `view/display-scores.cpp`: the score list
+  from the command line.
+- `load/load.cpp`: "Savefile does not exist." starts a new game.
+- `main/angband-initializer.cpp`: the state folder, which on Windows is
+  `%LOCALAPPDATA%\hengband`.
+
+Other changes for it (marked "Asciiverse"):
+
+- `main.cpp`: the `lib` folder beside the program found through
+  `GetModuleFileNameW()` on Windows (declared on its own, not through
+  `<windows.h>`, whose macros clash with the game's names).
+- `external-lib/include/fmt/base.h`: Hengband's change to {fmt} that
+  steps over Shift-JIS double-byte characters when checking format
+  strings on Windows now applies to the Japanese edition only (`JP`),
+  whose Windows build is in Shift-JIS. The English edition's source is
+  UTF-8, whose bytes that check misread: the format strings of
+  `view/display-lore-magics.cpp` were rejected, which stopped the first
+  attempt (2026-12-22).
+- `external-lib/include/fmt/format.h` (`<cstdlib>`) and
+  `smith/object-smith.h` (`<vector>`): headers they use but got only
+  through GCC's C++ library, not LLVM's (CLANGARM64).
+
+The source was first checked on Linux: every file the build compiles
+passes clang's syntax check for both Windows targets.
+
+The macOS archives of this release are those of v3.0.2.7-Beta-av.2,
+unchanged: GitHub's Mac runners were oversubscribed and the release
+changes nothing on the Mac side (`macos-carry` in the workflow).
+
 ## Not built
 
-- Windows (tried 2026-12-22, not built): Hengband's own Windows edition
-  is a window frontend (`main-win.cpp`, Visual Studio), not a terminal
-  one. The curses frontend was tried in MSYS2 over five CI rounds on
-  `windows-2025` (UCRT64 gcc) and `windows-11-arm` (CLANGARM64 clang),
-  with Hengband's own autotools build and MSYS2's ncurses: `configure`
-  found the curses frontend (`USE_GCU`), and with `_WIN32` the Unix-only
-  parts (user ids, `SET_UID`) are left out as intended. The build then
-  stopped in the bundled fmt library: its compile-time format checks
-  (`consteval`) rejected the format strings of
-  `view/display-lore-magics.cpp` on both compilers, and with clang
-  `fmt/format.h` also missed `malloc`/`free`. Saves would have gone to
-  `%APPDATA%\hengband` (a small change to the state-folder code, not
-  committed since the build did not finish). Getting further means
-  working through fmt and those strings on MinGW, a port of its own.
 - X11, the Japanese edition, sound, music and tiles (`lib/xtra` is an
   empty submodule here).

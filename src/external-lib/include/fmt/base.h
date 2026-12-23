@@ -1628,7 +1628,10 @@ FMT_CONSTEXPR void parse_format_string(basic_string_view<Char> fmt,
   auto begin = fmt.data(), end = begin + fmt.size();
   auto p = begin;
   while (p != end) {
-#ifdef _WIN32
+    // Changed for the Asciiverse, 2026-12-23: only for the Japanese
+    // edition (JP), whose Windows build is in Shift-JIS; the English one
+    // is UTF-8, whose bytes this skip misreads
+#if defined(_WIN32) && defined(JP)
     if (is_sjis_multibyte_char(*p)) {
       p += 2;
       continue;

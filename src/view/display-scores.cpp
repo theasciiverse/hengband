@@ -196,7 +196,7 @@ void display_scores(int from, int to, int note, high_score *score)
     }
 }
 
-#ifndef _WIN32
+#if !defined(_WIN32) || defined(ASCIIVERSE_WINCURSES) // Asciiverse: also the Windows terminal build
 /*!
  * @brief スコア表示処理メインルーチン / Display the scores in a given range and quit.
  * @param from 順位先頭

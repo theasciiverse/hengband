@@ -8,6 +8,7 @@
 #include <memory>
 #include <tl/optional.hpp>
 #include <unordered_map>
+#include <vector> // Asciiverse: LLVM's C++ library does not bring it in
 
 class ItemEntity;
 class PlayerType;

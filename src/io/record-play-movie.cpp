@@ -488,7 +488,7 @@ static bool read_movie_file()
     return true;
 }
 
-#ifndef _WIN32
+#if !defined(_WIN32) || defined(ASCIIVERSE_WINCURSES) // Asciiverse: also the Windows terminal build
 /* Win版の床の中点と壁の豆腐をピリオドとシャープにする。*/
 static void win2unix(int col, char *buf)
 {
@@ -594,7 +594,7 @@ static bool flush_ringbuf_client()
         } else {
             mesg = &buf[5];
         }
-#ifndef _WIN32
+#if !defined(_WIN32) || defined(ASCIIVERSE_WINCURSES) // Asciiverse: also the Windows terminal build
         win2unix(col, mesg);
 #endif
 
@@ -695,7 +695,7 @@ void browse_movie(void)
     }
 }
 
-#ifndef _WIN32
+#if !defined(_WIN32) || defined(ASCIIVERSE_WINCURSES) // Asciiverse: also the Windows terminal build
 void prepare_browse_movie_with_path_build(std::string_view filename)
 {
     const auto &path = path_build(ANGBAND_DIR_USER, filename);

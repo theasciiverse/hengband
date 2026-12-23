@@ -113,11 +113,23 @@ static void create_user_dir(void)
  * game finds its data wherever it is unpacked and through a symbolic link
  * to the program (av's in ~/.local/bin, a package's in /usr/bin).
  */
+#ifdef _WIN32
+// Asciiverse: declared here, not through <windows.h>, whose macros clash
+// with the game's names
+extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameW(void *, wchar_t *, unsigned long);
+#endif
+
 static std::string lib_beside_program()
 {
     std::error_code ec;
     std::filesystem::path exe;
-#if defined(__APPLE__)
+#if defined(_WIN32)
+    wchar_t buf[4096];
+    const auto n = GetModuleFileNameW(nullptr, buf, 4096);
+    if (n > 0 && n < 4096) {
+        exe = std::filesystem::path(std::wstring(buf, n));
+    }
+#elif defined(__APPLE__)
     char buf[4096];
     uint32_t size = sizeof(buf);
     if (_NSGetExecutablePath(buf, &size) == 0) {

@@ -65,12 +65,20 @@ void init_file_paths(const std::filesystem::path &libpath)
 #endif
     ANGBAND_DIR_XTRA = std::filesystem::path(libpath).append("xtra");
 
-#ifndef _WIN32
+#if !defined(_WIN32) || defined(ASCIIVERSE_WINCURSES) // Asciiverse: also the Windows terminal build
     // The lib folder is only read. Everything the game writes (saves,
     // scores, bones, the counts file, dumps, settings and logs) goes to
     // the player's state folder, $XDG_STATE_HOME/hengband, else
-    // ~/.local/state/hengband. -d<what>=<path> still overrides each one.
+    // ~/.local/state/hengband (on Windows %LOCALAPPDATA%\hengband).
+    // -d<what>=<path> still overrides each one.
     std::filesystem::path state;
+#ifdef _WIN32
+    if (const auto *la = std::getenv("LOCALAPPDATA"); la && *la) {
+        state = la;
+    } else {
+        return;
+    }
+#else
     if (const auto *xdg = std::getenv("XDG_STATE_HOME"); xdg && *xdg == '/') {
         state = xdg;
     } else if (const auto *home = std::getenv("HOME"); home && *home) {
@@ -78,6 +86,7 @@ void init_file_paths(const std::filesystem::path &libpath)
     } else {
         return;
     }
+#endif
 
     state.append("hengband");
     ANGBAND_DIR_APEX = std::filesystem::path(state).append("apex");

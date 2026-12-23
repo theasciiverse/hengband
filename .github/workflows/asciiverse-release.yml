@@ -11,8 +11,10 @@
 # Tags look like v3.0.2.7-Beta-av.1: upstream's version, then our
 # packaging release. Linux builds are fully static (Alpine); macOS builds
 # run natively on a runner of each architecture against the system's
-# ncurses. No Windows build: Hengband's Windows edition is its own window
-# frontend, and the curses one needs a POSIX system.
+# ncurses. Windows x86-64 and ARM64 build the same curses frontend in
+# MSYS2 (UCRT64 gcc, CLANGARM64 clang) against MSYS2's ncurses, whose
+# console driver draws in the Windows console, linked statically, and
+# are zipped as hengband-<target>.zip (ASCIIVERSE_WINCURSES: PATCHES.md).
 
 name: asciiverse-release
 
@@ -84,6 +86,10 @@ jobs:
           path: dist/*
 
   macos:
+    # off while GitHub's Mac runners are oversubscribed: this release changes
+    # nothing on the Mac side, so macos-carry takes the previous release's
+    # macOS archives unchanged. Remove the if to build them again.
+    if: ${{ false }}
     strategy:
       fail-fast: false
       matrix:
@@ -120,8 +126,87 @@ jobs:
           name: ${{ matrix.target }}
           path: dist/*
 
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-pc-windows-gnu, runner: windows-2025, msystem: UCRT64, cc: gcc, cxx: g++ }
+          - { target: aarch64-pc-windows-gnu, runner: windows-11-arm, msystem: CLANGARM64, cc: clang, cxx: clang++ }
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - run: git config --global core.autocrlf false
+        shell: pwsh
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: ${{ matrix.msystem }}
+          update: false
+          install: autoconf automake make zip
+          pacboy: >-
+            ${{ matrix.cc }}:p ncurses:p pkgconf:p
+
+      - name: Build
+        run: |
+          ./bootstrap > boot.log 2>&1 || { tail -20 boot.log; exit 1; }
+          ./configure --disable-japanese --disable-net --disable-worldscore --without-x \
+            --disable-pch --disable-assert CC=${{ matrix.cc }} CXX=${{ matrix.cxx }} \
+            CPPFLAGS="-DASCIIVERSE_WINCURSES -DNCURSES_STATIC" CXXFLAGS=-O2 LDFLAGS=-static > conf.log 2>&1 \
+            || { tail -40 conf.log; exit 1; }
+          grep -q '#define USE_GCU 1' src/autoconf.h || { echo "curses frontend not found" >&2; exit 1; }
+          grep -q '#define JP 1' src/autoconf.h && { echo "Japanese build selected" >&2; exit 1; }
+          make -C src -j4 hengband.exe > build.log 2>&1 || { grep -E 'error' build.log | head -40; tail -30 build.log; exit 1; }
+          strip -o hengband src/hengband.exe 2>/dev/null || llvm-strip -o hengband src/hengband.exe
+          objdump -p hengband 2>/dev/null | sed -n 's/^[[:space:]]*DLL Name: /  /p' || llvm-objdump -p hengband | sed -n 's/^[[:space:]]*DLL Name: /  /p'
+
+      - name: Stage and smoke test
+        run: |
+          sh asciiverse/stage.sh
+          mv stage/hengband stage/hengband.exe
+          # loads all of the staged data and writes the spoiler files,
+          # without a terminal, into a throwaway state folder
+          mkdir -p "$RUNNER_TEMP/state"
+          LOCALAPPDATA="$(cygpath -w "$RUNNER_TEMP/state")" ./stage/hengband.exe --output-spoilers
+          ls "$RUNNER_TEMP/state/hengband/user"
+
+      - name: Package for av
+        run: |
+          mkdir -p dist
+          (cd stage && zip -qr "../dist/$ID-${{ matrix.target }}.zip" .)
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*
+
+  macos-carry:
+    runs-on: ubuntu-24.04
+    env:
+      PREV: v3.0.2.7-Beta-av.2
+    steps:
+      - name: macOS archives from $PREV
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist
+          gh release download "$PREV" -R "$GITHUB_REPOSITORY" -p '*-apple-darwin*' -D dist
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-carry-archives
+          path: dist/*
+
   release:
-    needs: [linux, macos]
+    needs: [linux, macos-carry, windows]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4

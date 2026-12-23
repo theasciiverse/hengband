@@ -512,7 +512,7 @@ tl::expected<void, std::string> load_savedata(PlayerType *player_ptr, bool *new_
     }
 
     const auto &savefile_str = savefile.string();
-#ifndef _WIN32
+#if !defined(_WIN32) || defined(ASCIIVERSE_WINCURSES) // Asciiverse: also the Windows terminal build
     if (access(savefile_str.data(), 0) < 0) {
         msg_print(_("セーブファイルがありません。", "Savefile does not exist."));
         msg_erase();
