@@ -100,7 +100,7 @@ Japanese texts are not changed (the English build does not show them).
   runs here on a timer.
 - `CLAUDE.md`: our notes, then upstream's (`@AGENTS.md`).
 
-## Windows (from v3.0.2.7-Beta-av.3)
+## Windows (from v3.0.2.7-Beta-av.4)
 
 Windows x86-64 and ARM64 build the same curses frontend as Linux and
 macOS (`main-gcu.cpp`), in MSYS2 on GitHub's Windows runners (UCRT64 gcc,
@@ -130,6 +130,17 @@ them:
 
 Other changes for it (marked "Asciiverse"):
 
+- `main-gcu.cpp`, the curses frontend: on Unix it sets the terminal up
+  with termios and reads keys as bytes from standard input, which the
+  Windows console has neither of. With `ASCIIVERSE_WINCURSES` it uses
+  none of the terminal-driver calls (ncurses' console driver sets the
+  console up) and reads keys with `getch()` through upstream's own
+  `USE_GETCH` option, whose code is brought up to the `curses::`
+  namespace the rest of the file uses. Keypad mode is on there, and the
+  arrow keys, Home, End, Page Up and Down and the number pad give the
+  digit keys that move in both keysets; Backspace, Enter and Delete give
+  their characters, other function keys nothing. Delays use curses'
+  `napms()` (no `usleep()` on Windows).
 - `main.cpp`: the `lib` folder beside the program found through
   `GetModuleFileNameW()` on Windows (declared on its own, not through
   `<windows.h>`, whose macros clash with the game's names).
@@ -145,7 +156,10 @@ Other changes for it (marked "Asciiverse"):
   through GCC's C++ library, not LLVM's (CLANGARM64).
 
 The source was first checked on Linux: every file the build compiles
-passes clang's syntax check for both Windows targets.
+passes clang's syntax check for both Windows targets. v3.0.2.7-Beta-av.3
+was tagged and built but never released: that check had dropped its
+"fatal error" lines (missing headers), and the Windows runners stopped
+at `main-gcu.cpp`'s `<sys/ioctl.h>`.
 
 The macOS archives of this release are those of v3.0.2.7-Beta-av.2,
 unchanged: GitHub's Mac runners were oversubscribed and the release

@@ -237,7 +237,9 @@ static term_data data[MAX_TERM_DATA];
  * If the user defines two of these, we will probably crash.
  */
 #if !defined(USE_TCHARS)
-#if defined(_POSIX_VERSION)
+#if defined(ASCIIVERSE_WINCURSES)
+/* Asciiverse: none on Windows, where ncurses' console driver sets the console's modes */
+#elif defined(_POSIX_VERSION)
 #define USE_TPOSIX
 #else
 #define USE_TCHARS
@@ -673,6 +675,35 @@ static void term_string_push(char *buf)
     }
 }
 
+#ifdef ASCIIVERSE_WINCURSES
+/*
+ * Asciiverse: on Windows the keys come from ncurses' console driver,
+ * through getch() (USE_GETCH, upstream's own option), in keypad mode: the
+ * arrow keys and the number pad give the digits the game moves with in
+ * both keysets, Backspace, Enter and Delete their characters. Other
+ * function keys are dropped.
+ */
+#define USE_GETCH
+static int asciiverse_key(int i)
+{
+    switch (i) {
+    case KEY_UP: return '8';
+    case KEY_DOWN: return '2';
+    case KEY_LEFT: return '4';
+    case KEY_RIGHT: return '6';
+    case KEY_HOME: case KEY_A1: return '7';
+    case KEY_PPAGE: case KEY_A3: return '9';
+    case KEY_END: case KEY_C1: return '1';
+    case KEY_NPAGE: case KEY_C3: return '3';
+    case KEY_B2: return '5';
+    case KEY_BACKSPACE: return '\b';
+    case KEY_ENTER: return '\r';
+    case KEY_DC: return 0x7f;
+    }
+    return (i >= 0 && i < 256) ? i : ERR;
+}
+#endif
+
 #ifdef USE_GETCH
 
 /*
@@ -688,10 +719,18 @@ static errr game_term_xtra_gcu_event(int v)
         char *bp = buf;
 
         /* Paranoia -- Wait for it */
-        curses::nodelay(stdscr, false);
+        curses::nodelay(curses::stdscr, false);
 
         /* Get a keypress */
-        i = curses::getch();
+        i = curses::wgetch(curses::stdscr);
+#ifdef ASCIIVERSE_WINCURSES
+        while (i != ERR && i != EOF && asciiverse_key(i) == ERR) {
+            i = curses::wgetch(curses::stdscr);
+        }
+        if (i != ERR && i != EOF) {
+            i = asciiverse_key(i);
+        }
+#endif
 
         /* Broken input is special */
         if (i == ERR) {
@@ -704,9 +743,19 @@ static errr game_term_xtra_gcu_event(int v)
         *bp++ = (char)i;
 
         /* Do not wait for it */
-        curses::nodelay(stdscr, true);
+        curses::nodelay(curses::stdscr, true);
 
-        while ((i = getch()) != EOF) {
+        while ((i = curses::wgetch(curses::stdscr)) != EOF) {
+#ifdef ASCIIVERSE_WINCURSES
+            /* in no-delay mode ERR is "no more keys" */
+            if (i == ERR) {
+                break;
+            }
+            i = asciiverse_key(i);
+            if (i == ERR) {
+                continue;
+            }
+#endif
             if (i == ERR) {
                 exit_game_panic(p_ptr);
             }
@@ -717,7 +766,7 @@ static errr game_term_xtra_gcu_event(int v)
         }
 
         /* Wait for it next time */
-        curses::nodelay(stdscr, false);
+        curses::nodelay(curses::stdscr, false);
 
         *bp = '\0';
 #ifdef JP
@@ -734,13 +783,18 @@ static errr game_term_xtra_gcu_event(int v)
     /* Do not wait */
     else {
         /* Do not wait for it */
-        curses::nodelay(stdscr, true);
+        curses::nodelay(curses::stdscr, true);
 
         /* Check for keypresses */
-        i = getch();
+        i = curses::wgetch(curses::stdscr);
+#ifdef ASCIIVERSE_WINCURSES
+        if (i != ERR && i != EOF) {
+            i = asciiverse_key(i);
+        }
+#endif
 
         /* Wait for it next time */
-        curses::nodelay(stdscr, false);
+        curses::nodelay(curses::stdscr, false);
 
         /* None ready */
         if (i == ERR) {
@@ -986,7 +1040,11 @@ static errr game_term_xtra_gcu(int n, int v)
 
     /* Delay */
     case TERM_XTRA_DELAY:
+#ifdef ASCIIVERSE_WINCURSES
+        curses::napms(v); /* Asciiverse: no usleep() on Windows */
+#else
         usleep(1000 * v);
+#endif
         return 0;
 
     /* React to events */
@@ -1383,8 +1441,11 @@ errr init_gcu(int argc, char *argv[])
 #ifdef USE_GETCH
 
     /* Paranoia -- Assume no waiting */
-    curses::nodelay(stdscr, false);
+    curses::nodelay(curses::stdscr, false);
 
+#endif
+#ifdef ASCIIVERSE_WINCURSES
+    curses::keypad(curses::stdscr, true);
 #endif
 
     /* Prepare */
