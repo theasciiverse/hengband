@@ -1,3 +1,4 @@
+#ifndef ASCIIVERSE_WINCURSES // Asciiverse: only the X11 frontend uses it, and it starts its player with posix_spawn(), which Windows lacks
 /*!
  * @file unix-music.cpp
  * @brief unix用のBGM処理
@@ -311,3 +312,4 @@ void play_music_scene(int val)
     }
 }
 }
+#endif // ASCIIVERSE_WINCURSES

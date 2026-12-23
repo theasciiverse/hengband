@@ -100,7 +100,7 @@ Japanese texts are not changed (the English build does not show them).
   runs here on a timer.
 - `CLAUDE.md`: our notes, then upstream's (`@AGENTS.md`).
 
-## Windows (from v3.0.2.7-Beta-av.4)
+## Windows (from v3.0.2.7-Beta-av.5)
 
 Windows x86-64 and ARM64 build the same curses frontend as Linux and
 macOS (`main-gcu.cpp`), in MSYS2 on GitHub's Windows runners (UCRT64 gcc,
@@ -141,6 +141,10 @@ Other changes for it (marked "Asciiverse"):
   digit keys that move in both keysets; Backspace, Enter and Delete give
   their characters, other function keys nothing. Delays use curses'
   `napms()` (no `usleep()` on Windows).
+- `main-unix/unix-sound.cpp`, `main-unix/unix-music.cpp`: left out of
+  the Windows terminal build (`#ifndef ASCIIVERSE_WINCURSES` around
+  each): only the X11 frontend calls them, and they start their player
+  with `posix_spawn()`, which Windows lacks.
 - `main.cpp`: the `lib` folder beside the program found through
   `GetModuleFileNameW()` on Windows (declared on its own, not through
   `<windows.h>`, whose macros clash with the game's names).
@@ -157,9 +161,11 @@ Other changes for it (marked "Asciiverse"):
 
 The source was first checked on Linux: every file the build compiles
 passes clang's syntax check for both Windows targets. v3.0.2.7-Beta-av.3
-was tagged and built but never released: that check had dropped its
-"fatal error" lines (missing headers), and the Windows runners stopped
-at `main-gcu.cpp`'s `<sys/ioctl.h>`.
+and av.4 were tagged and built but never released: that check had
+dropped its "fatal error" lines (missing headers) and left out the two
+sound files above, and the Windows runners stopped at `main-gcu.cpp`'s
+`<sys/ioctl.h>` (av.3) and those files' `<spawn.h>` (av.4). The check
+now runs over the Makefile's own list of 892 files.
 
 The macOS archives of this release are those of v3.0.2.7-Beta-av.2,
 unchanged: GitHub's Mac runners were oversubscribed and the release

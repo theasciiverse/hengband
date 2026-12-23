@@ -1,3 +1,4 @@
+#ifndef ASCIIVERSE_WINCURSES // Asciiverse: only the X11 frontend uses it, and it starts its player with posix_spawn(), which Windows lacks
 /*!
  * @file unix-sound.cpp
  * @brief Unix版固有実装(効果音)
@@ -159,3 +160,4 @@ bool play_sound(int val)
     return true;
 }
 };
+#endif // ASCIIVERSE_WINCURSES
